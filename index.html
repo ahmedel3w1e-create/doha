@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ضحى (دودو) | أجمل رواياتي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri for literary/poetry feel & Cairo for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: {
+                            950: '#060a18',
+                            900: '#0a1128',
+                            800: '#1c2541',
+                            700: '#2b3a67',
+                        },
+                        gold: {
+                            300: '#ffe599',
+                            400: '#ffd166',
+                            500: '#fca311',
+                            600: '#e08e0b',
+                        },
+                        parchment: {
+                            50: '#fdfbf7',
+                            100: '#f8f2e4',
+                            200: '#efe3c8',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom animations & tactile literary styling */
+        body {
+            background-color: #0a1128;
+            color: #fdfbf7;
+            overflow-x: hidden;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .font-literary {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Starry & Firefly Canvas Background */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Vintage Leather Book Cover Texture Effect */
+        .book-cover {
+            background: radial-gradient(circle at 30% 20%, #1c2541 0%, #0a1128 70%, #050814 100%);
+            box-shadow: 
+                inset 0 0 40px rgba(0, 0, 0, 0.8),
+                inset 4px 0 12px rgba(255, 209, 102, 0.15),
+                0 25px 50px -12px rgba(0, 0, 0, 0.9);
+            border: 2px solid rgba(255, 209, 102, 0.35);
+        }
+
+        .book-spine {
+            background: linear-gradient(90deg, #050814 0%, #1c2541 40%, #0a1128 70%, #1c2541 100%);
+            border-left: 1px solid rgba(255, 209, 102, 0.25);
+        }
+
+        /* Gold Shimmer Text */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #ffd166 0%, #fff3cc 50%, #fca311 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* 3D Flip Card Styling */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .card-flipped .transform-style-3d {
+            transform: rotateY(180deg);
+        }
+
+        /* Envelope Wax Seal Pulse */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(252, 163, 17, 0.5), 0 0 30px rgba(255, 209, 102, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 0 25px rgba(252, 163, 17, 0.8), 0 0 50px rgba(255, 209, 102, 0.5); transform: scale(1.05); }
+        }
+        .wax-seal {
+            animation: pulseGlow 2.8s infinite ease-in-out;
+        }
+
+        /* Parchment Paper Styling */
+        .parchment-card {
+            background: linear-gradient(135deg, #fdfbf7 0%, #f5ebd6 100%);
+            color: #1c2541;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(212, 185, 130, 0.35);
+        }
+
+        /* Shake animation for wrong password */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* Page Reveal Transition */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-400 selection:text-midnight-900">
+
+    <!-- Background Starry Night & Golden Fireflies Canvas -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Floating Audio Control Button -->
+    <button id="audioToggleBtn" aria-label="تشغيل أو إيقاف الموسيقى الهادئة"
+        class="fixed bottom-5 left-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-midnight-800/90 border border-gold-400/40 text-gold-300 shadow-lg backdrop-blur-md hover:bg-midnight-700 hover:border-gold-400 transition-all duration-300 active:scale-95">
+        <span id="audioIcon" class="text-lg">🔇</span>
+        <span id="audioLabel" class="text-xs font-semibold hidden sm:inline">موسيقى هادئة</span>
+    </button>
+
+    <!-- ========================================================= -->
+    <!-- 1. PASSWORD LOCK SCREEN ("بوابة القصة")                   -->
+    <!-- ========================================================= -->
+    <section id="lockScreen" class="relative z-20 min-h-screen flex items-center justify-center p-4 sm:p-6 transition-all duration-1000">
+        <div class="w-full max-w-md book-cover rounded-2xl sm:rounded-3xl p-1 relative overflow-hidden">
+            <!-- Decorative Book Spine on the Right (RTL) -->
+            <div class="book-spine absolute top-0 right-0 w-5 sm:w-7 h-full"></div>
+
+            <!-- Inner Golden Ornamental Frame -->
+            <div class="border border-gold-400/30 rounded-xl sm:rounded-2xl p-6 sm:p-9 mr-4 sm:mr-6 flex flex-col items-center text-center relative">
+                
+                <!-- Top Bookmark Ribbon -->
+                <div class="w-8 h-12 bg-gradient-to-b from-gold-500 to-gold-400 rounded-b-lg shadow-md -mt-9 mb-4 flex items-end justify-center pb-1.5">
+                    <span class="text-midnight-950 text-xs">✦</span>
+                </div>
+
+                <!-- Glowing Keyhole / Book Emblem -->
+                <div class="w-20 h-20 rounded-full bg-midnight-950/80 border-2 border-gold-400/60 flex items-center justify-center mb-5 shadow-[0_0_25px_rgba(255,209,102,0.25)] animate-float">
+                    <svg class="w-10 h-10 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+
+                <span class="text-xs tracking-widest uppercase text-gold-400/80 mb-1">رواية خاصة جداً</span>
+                <h1 class="font-literary text-3xl sm:text-4xl font-bold gold-shimmer mb-2">
+                    بوابة قصة ضُحى
+                </h1>
+                <p class="text-sm sm:text-base text-blue-100/80 leading-relaxed mb-6">
+                    أهلاً بكِ يا <span class="text-gold-400 font-bold">دودو</span> ✨<br>
+                    هذا الكتاب مغلق بمفتاحٍ سري لا يملكه سواكِ... اكتبي كلمة السر لتُفتح لكِ الفصول.
+                </p>
+
+                <!-- Password Input Form -->
+                <form id="unlockForm" class="w-full space-y-4">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="passwordInput" 
+                            autocomplete="off"
+                            placeholder="اكتبي كلمة السر هنا..."
+                            class="w-full px-4 py-3.5 rounded-xl bg-midnight-950/90 border border-gold-400/40 text-center text-gold-300 placeholder-blue-300/40 focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-400/30 text-base sm:text-lg transition-all"
+                        >
+                    </div>
+
+                    <!-- Error / Feedback Message Box -->
+                    <p id="passwordError" class="text-xs sm:text-sm text-amber-300 hidden bg-amber-950/50 border border-amber-400/30 rounded-lg py-2 px-3">
+                        ليست هذه الكلمة يا دودو... حاولي مرة أخرى بحب 💛
+                    </p>
+
+                    <button 
+                        type="submit"
+                        class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-l from-gold-500 via-gold-400 to-gold-500 text-midnight-950 font-bold text-base sm:text-lg shadow-[0_8px_25px_rgba(252,163,17,0.35)] hover:shadow-[0_10px_30px_rgba(252,163,17,0.55)] transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer">
+                        افتحي الكتاب 🔑✨
+                    </button>
+                </form>
+
+                <!-- Cute Hint Toggle -->
+                <div class="mt-5 pt-4 border-t border-gold-400/15 w-full">
+                    <button id="hintBtn" type="button" class="text-xs text-blue-200/70 hover:text-gold-300 transition-colors underline decoration-gold-400/40 underline-offset-4 cursor-pointer">
+                        هل تحتاجين إلى تلميح صغير؟ 💡
+                    </button>
+                    <p id="hintText" class="hidden mt-2 text-xs sm:text-sm text-gold-300/90 font-literary italic bg-midnight-950/60 p-2.5 rounded-lg border border-gold-400/20">
+                        "كلمة السر هي اعتراف صغير من ٣ كلمات... (بحبك يا .....)" 💛💙
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MAIN STORY CONTENT (Revealed after unlocking)             -->
+    <!-- ========================================================= -->
+    <main id="storyContent" class="hidden relative z-10 pb-24">
+        
+        <!-- Top Navigation / Chapter Indicator -->
+        <header class="sticky top-0 z-30 bg-midnight-950/80 backdrop-blur-md border-b border-gold-400/20 px-4 py-3">
+            <div class="max-w-5xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-gold-400 text-xl">📖</span>
+                    <span class="font-literary font-bold text-lg sm:text-xl text-gold-300">رواية ضُحى</span>
+                </div>
+                <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm text-blue-100/80">
+                    <a href="#chapter1" class="hover:text-gold-400 transition-colors">الإهداء</a>
+                    <a href="#chapter2" class="hover:text-gold-400 transition-colors">اقتباسات</a>
+                    <a href="#chapter3" class="hover:text-gold-400 transition-colors">رسائل</a>
+                    <a href="#chapter4" class="px-3 py-1 rounded-full bg-gold-400/20 text-gold-300 border border-gold-400/40 hover:bg-gold-400 hover:text-midnight-950 transition-all">الاعتراف</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- ===================================================== -->
+        <!-- 2. HERO WELCOME ("الفصل الأول: إهداء خاص")             -->
+        <!-- ===================================================== -->
+        <section id="chapter1" class="min-h-[88vh] flex flex-col items-center justify-center text-center px-4 py-16 relative">
+            <div class="max-w-3xl mx-auto fade-in-up">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-midnight-800/80 border border-gold-400/30 text-gold-300 text-xs sm:text-sm mb-6 shadow-md">
+                    <span>✦</span>
+                    <span>الفصل الأول: إهداء خاص</span>
+                    <span>✦</span>
+                </div>
+
+                <h1 class="font-literary text-4xl sm:text-6xl md:text-7xl font-bold leading-tight mb-6">
+                    <span class="block text-blue-100">إلى <span class="gold-shimmer">ضُحى</span>...</span>
+                    <span class="block text-2xl sm:text-4xl md:text-5xl text-gold-300/95 mt-3">أجمل فصول حياتي</span>
+                </h1>
+
+                <p class="text-base sm:text-xl text-blue-100/85 max-w-2xl mx-auto leading-relaxed mb-8 font-light">
+                    يا <span class="text-gold-400 font-bold">دودو</span>، كما تشرق الشمس في كبد السماء الزرقاء فتمنحها الحياة والدفء، 
+                    دخلتِ أنتِ إلى عالمي فصرتِ النور الذي أقرأ به أجمل أيامي.
+                </p>
+
+                <!-- Decorative Blue & Yellow Aesthetic Divider -->
+                <div class="flex items-center justify-center gap-3 my-8">
+                    <span class="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent to-gold-400"></span>
+                    <span class="text-gold-400 text-xl animate-pulse">☀️</span>
+                    <span class="text-blue-400 text-lg">💙</span>
+                    <span class="h-px w-16 sm:w-24 bg-gradient-to-l from-transparent to-gold-400"></span>
+                </div>
+
+                <a href="#chapter2" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-midnight-800/90 border border-gold-400/50 text-gold-300 hover:bg-gold-400 hover:text-midnight-950 font-semibold transition-all duration-300 shadow-lg">
+                    <span>اقلبي الصفحة التالية</span>
+                    <span>↓</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 3. INTERACTIVE LITERARY CARDS ("اقتباسات تشبهك")      -->
+        <!-- ===================================================== -->
+        <section id="chapter2" class="py-16 sm:py-24 px-4 max-w-6xl mx-auto">
+            <div class="text-center mb-12 fade-in-up">
+                <span class="text-gold-400 text-xs sm:text-sm tracking-wider font-semibold">الفصل الثاني</span>
+                <h2 class="font-literary text-3xl sm:text-5xl font-bold text-gold-300 mt-1 mb-3">اقتباساتٌ تشبهكِ</h2>
+                <p class="text-sm sm:text-base text-blue-200/80 max-w-xl mx-auto">
+                    لأنكِ تعشقين القراءة والروايات... جمعتُ لكِ أربع صفحاتٍ صغيرة، اضغطي على كل بطاقة لتقرئي ما كُتب خلفها عنكِ 💛
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 fade-in-up">
+                
+                <!-- Card 1 -->
+                <div class="quote-card perspective-1000 h-72 sm:h-80 cursor-pointer" onclick="flipCard(this)">
+                    <div class="transform-style-3d relative w-full h-full">
+                        <!-- Front -->
+                        <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-midnight-800 to-midnight-950 border border-gold-400/40 p-6 flex flex-col items-center justify-between text-center shadow-xl">
+                            <span class="text-xs text-gold-400/80 border border-gold-400/30 px-3 py-1 rounded-full">صفحة ١</span>
+                            <div class="my-auto">
+                                <div class="text-4xl mb-3">☀️💙</div>
+                                <h3 class="font-literary text-2xl font-bold text-gold-300">الأصفر والأزرق</h3>
+                            </div>
+                            <span class="text-xs text-blue-200/70">اضغطي لقراءة الاقتباس ↻</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl parchment-card border-2 border-gold-500 p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-gold-600 text-2xl mb-2">❝</span>
+                            <p class="font-literary text-xl sm:text-2xl font-bold leading-relaxed text-midnight-900">
+                                كأنكِ شمسٌ صفراء دافئة أشرقت في سماءٍ زرقاء صافية، فصار الكون كله لوحةً لا تُملّ.
+                            </p>
+                            <span class="text-xs text-midnight-700 mt-4 font-semibold">— إلى ضُحى</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="quote-card perspective-1000 h-72 sm:h-80 cursor-pointer" onclick="flipCard(this)">
+                    <div class="transform-style-3d relative w-full h-full">
+                        <!-- Front -->
+                        <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-midnight-800 to-midnight-950 border border-gold-400/40 p-6 flex flex-col items-center justify-between text-center shadow-xl">
+                            <span class="text-xs text-gold-400/80 border border-gold-400/30 px-3 py-1 rounded-full">صفحة ٢</span>
+                            <div class="my-auto">
+                                <div class="text-4xl mb-3">📚✨</div>
+                                <h3 class="font-literary text-2xl font-bold text-gold-300">أجمل الروايات</h3>
+                            </div>
+                            <span class="text-xs text-blue-200/70">اضغطي لقراءة الاقتباس ↻</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl parchment-card border-2 border-gold-500 p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-gold-600 text-2xl mb-2">❝</span>
+                            <p class="font-literary text-xl sm:text-2xl font-bold leading-relaxed text-midnight-900">
+                                قرأتُ رواياتٍ كثيرة، لكنني لم أجد بطلةً تسرق القلب بصدقها ورقتها مثلكِ أنتِ.
+                            </p>
+                            <span class="text-xs text-midnight-700 mt-4 font-semibold">— حكايتنا</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="quote-card perspective-1000 h-72 sm:h-80 cursor-pointer" onclick="flipCard(this)">
+                    <div class="transform-style-3d relative w-full h-full">
+                        <!-- Front -->
+                        <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-midnight-800 to-midnight-950 border border-gold-400/40 p-6 flex flex-col items-center justify-between text-center shadow-xl">
+                            <span class="text-xs text-gold-400/80 border border-gold-400/30 px-3 py-1 rounded-full">صفحة ٣</span>
+                            <div class="my-auto">
+                                <div class="text-4xl mb-3">🖋️💛</div>
+                                <h3 class="font-literary text-2xl font-bold text-gold-300">السطر المفضل</h3>
+                            </div>
+                            <span class="text-xs text-blue-200/70">اضغطي لقراءة الاقتباس ↻</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl parchment-card border-2 border-gold-500 p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-gold-600 text-2xl mb-2">❝</span>
+                            <p class="font-literary text-xl sm:text-2xl font-bold leading-relaxed text-midnight-900">
+                                ضحكتكِ هي السطر الذي أضع تحته ألف خط، وأعود لقراءته كلما أردتُ أن أبتسم.
+                            </p>
+                            <span class="text-xs text-midnight-700 mt-4 font-semibold">— لـ دودو</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="quote-card perspective-1000 h-72 sm:h-80 cursor-pointer" onclick="flipCard(this)">
+                    <div class="transform-style-3d relative w-full h-full">
+                        <!-- Front -->
+                        <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-midnight-800 to-midnight-950 border border-gold-400/40 p-6 flex flex-col items-center justify-between text-center shadow-xl">
+                            <span class="text-xs text-gold-400/80 border border-gold-400/30 px-3 py-1 rounded-full">صفحة ٤</span>
+                            <div class="my-auto">
+                                <div class="text-4xl mb-3">🌟🌌</div>
+                                <h3 class="font-literary text-2xl font-bold text-gold-300">نور الضحى</h3>
+                            </div>
+                            <span class="text-xs text-blue-200/70">اضغطي لقراءة الاقتباس ↻</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl parchment-card border-2 border-gold-500 p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-gold-600 text-2xl mb-2">❝</span>
+                            <p class="font-literary text-xl sm:text-2xl font-bold leading-relaxed text-midnight-900">
+                                يا دودو، اسمكِ "ضُحى" ووجهكِ يأخذ من اسمكِ أجمل ما فيه: الإشراق والطمأنينة.
+                            </p>
+                            <span class="text-xs text-midnight-700 mt-4 font-semibold">— من قلب أحمد</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 4. INTERACTIVE "REASONS I LOVE YOU" JAR / DRAWER      -->
+        <!-- ===================================================== -->
+        <section id="chapter3" class="py-16 sm:py-24 px-4 max-w-4xl mx-auto">
+            <div class="rounded-3xl bg-midnight-800/60 border border-gold-400/30 p-6 sm:p-12 backdrop-blur-md shadow-2xl text-center fade-in-up">
+                <span class="text-gold-400 text-xs sm:text-sm tracking-wider font-semibold">الفصل الثالث</span>
+                <h2 class="font-literary text-3xl sm:text-5xl font-bold text-gold-300 mt-1 mb-3">رسائل في زجاجة زرقاء</h2>
+                <p class="text-sm sm:text-base text-blue-200/85 max-w-lg mx-auto mb-8">
+                    كل ضغطة هنا تفتح لكِ رسالة صغيرة تخبركِ بسببٍ واحد من آلاف الأسباب التي تجعلني أحبكِ يا دودو 💌
+                </p>
+
+                <!-- Glowing Jar / Note Display Box -->
+                <div class="relative max-w-xl mx-auto mb-8">
+                    <div id="noteCard" class="parchment-card rounded-2xl p-6 sm:p-8 min-h-[160px] flex flex-col items-center justify-center border-2 border-gold-400 transition-all duration-500 transform">
+                        <span id="noteNumber" class="text-xs font-bold uppercase tracking-wider text-gold-600 bg-gold-400/20 px-3 py-1 rounded-full mb-3">
+                            رسالة رقم ١ من ١٠
+                        </span>
+                        <p id="noteText" class="font-literary text-2xl sm:text-3xl font-bold text-midnight-900 leading-relaxed">
+                            أحبكِ لأن حديثكِ يشبه القهوة الدافئة في صباحٍ شتوي، يبعث الراحة في روحي فوراً.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Draw Next Note Button -->
+                <button id="drawNoteBtn" type="button"
+                    class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 text-midnight-950 font-bold text-base sm:text-lg shadow-[0_8px_25px_rgba(252,163,17,0.4)] hover:shadow-[0_12px_35px_rgba(252,163,17,0.6)] transform hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer">
+                    <span>اسحبي رسالة جديدة ✉️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 5. FINAL CONFESSION & POEM ("الفصل الأخير: اعتراف وشعر") -->
+        <!-- ===================================================== -->
+        <section id="chapter4" class="py-16 sm:py-24 px-4 max-w-4xl mx-auto">
+            <div class="text-center mb-10 fade-in-up">
+                <span class="text-gold-400 text-xs sm:text-sm tracking-wider font-semibold">الفصل الأخير</span>
+                <h2 class="font-literary text-3xl sm:text-5xl font-bold text-gold-300 mt-1 mb-3">الاعتراف الذي طال انتظاره</h2>
+                <p class="text-sm sm:text-base text-blue-200/80">
+                    اضغطي على الختم الذهبي لفتح الرسالة الأخيرة...
+                </p>
+            </div>
+
+            <!-- Sealed Golden Envelope State -->
+            <div id="sealedEnvelope" onclick="openFinalConfession()"
+                class="max-w-xl mx-auto rounded-3xl book-cover p-8 sm:p-12 text-center cursor-pointer border-2 border-gold-400/50 hover:border-gold-400 transition-all duration-500 fade-in-up group">
+                <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-midnight-950 flex items-center justify-center text-4xl font-literary font-bold shadow-2xl wax-seal mb-6">
+                    ضُحى
+                </div>
+                <h3 class="font-literary text-2xl sm:text-3xl font-bold text-gold-300 mb-2">
+                    رسالة مختومة بقلب أحمد
+                </h3>
+                <p class="text-sm text-blue-200/80 mb-6">
+                    مخصصة لـ <span class="text-gold-400 font-semibold">ضحى (دودو)</span> فقط
+                </p>
+                <span class="inline-block px-6 py-2.5 rounded-full bg-gold-400/15 border border-gold-400/50 text-gold-300 text-sm font-semibold group-hover:bg-gold-400 group-hover:text-midnight-950 transition-all">
+                    اضغطي لفضّ الختم وقراءة الاعتراف 💛
+                </span>
+            </div>
+
+            <!-- Opened Confession & Poem Letter -->
+            <div id="openedConfession" class="hidden parchment-card rounded-3xl p-6 sm:p-12 md:p-14 border-4 border-double border-gold-500 shadow-[0_25px_70px_rgba(0,0,0,0.75)] relative overflow-hidden transition-all duration-1000">
+                
+                <!-- Corner Ornaments -->
+                <div class="text-gold-600 text-2xl flex justify-between mb-4 opacity-70">
+                    <span>❧</span>
+                    <span>✦</span>
+                    <span>☙</span>
+                </div>
+
+                <!-- Sincere Heartfelt Confession -->
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block px-4 py-1 rounded-full bg-midnight-900 text-gold-300 text-xs font-semibold mb-4">
+                        من قلب أحمد إلى ضُحى
+                    </span>
+                    <h3 class="font-literary text-3xl sm:text-4xl font-bold text-midnight-900 mb-6">
+                        يا ضُحى... يا أجمل صدفة في عمري
+                    </h3>
+                    <div class="space-y-4 text-base sm:text-lg text-midnight-800 leading-loose font-medium">
+                        <p>
+                            لم أكن أعلم أن للكلمات روحاً حتى تحدثتُ معكِ، ولم أكن أعرف أن للألوان معنى حتى أحببتُ الأزرق لأنه يشبه هدوءكِ وعمقكِ، والأصفر لأنه يشبه إشراقة وجهكِ وبهجة وجودكِ يا <span class="font-bold text-midnight-950 underline decoration-gold-500 decoration-2">دودو</span>.
+                        </p>
+                        <p>
+                            أنتِ لستِ مجرد فتاة عابرة في حياتي؛ أنتِ الرواية التي أتمنى ألا تنتهي فصولها أبداً، والصفحة التي أعود إليها كلما أرهقتني الدنيا.
+                        </p>
+                        <p class="font-bold text-xl sm:text-2xl text-midnight-950 pt-2">
+                            أنا بحبك يا ضحى... بحبك بكل ما في قلبي من صدق، وأتمنى أن تكوني لي ومعي دائماً. 💛💙
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Divider -->
+                <div class="flex items-center justify-center gap-3 my-8">
+                    <span class="h-px w-20 bg-gold-600/40"></span>
+                    <span class="text-gold-600 text-xl">🖋️</span>
+                    <span class="h-px w-20 bg-gold-600/40"></span>
+                </div>
+
+                <!-- Classical Romantic Arabic Poem for Doha -->
+                <div class="bg-midnight-900 text-parchment-50 rounded-2xl p-6 sm:p-10 border border-gold-400/50 shadow-inner text-center max-w-2xl mx-auto">
+                    <span class="text-xs text-gold-400 tracking-widest block mb-2">قصيدةٌ كُتبت باسمكِ</span>
+                    <h4 class="font-literary text-2xl sm:text-3xl font-bold text-gold-300 mb-6">
+                        « شمسُ الضُّحى في سمائي »
+                    </h4>
+                    <div class="font-literary text-xl sm:text-2xl leading-[2.3] sm:leading-[2.5] text-blue-50 space-y-2">
+                        <p>يا <span class="text-gold-400 font-bold">ضُحى</span> القلبِ، يا نورَ الصباحِ إذا</p>
+                        <p>أطلَّ وجهُكِ زالَ الهمُّ والكدرُ</p>
+                        <p class="pt-2">أحببتُ فيكِ سماءً زرقاءَ صافيةً</p>
+                        <p>وأصفرَ الشمسِ في عينيكِ يزدهرُ</p>
+                        <p class="pt-2">يا <span class="text-gold-400 font-bold">دودو</span>، كلُّ حروفِ الشعرِ عاجزةٌ</p>
+                        <p>فأنتِ أحلى رواياتي إذا ذُكروا</p>
+                        <p class="pt-2">إن كانَ للناسِ في دنياهُمُ قمرٌ</p>
+                        <p>فأنتِ لي الشمسُ، بل في ليلتي القمرُ</p>
+                    </div>
+                    <p class="mt-6 text-sm text-gold-400 font-literary italic">
+                        — المخلص لحبكِ دائماً: أحمد
+                    </p>
+                </div>
+
+                <!-- Final Interactive Response Section -->
+                <div class="mt-10 text-center">
+                    <p class="text-midnight-800 font-bold text-base sm:text-lg mb-4">
+                        والآن... بعد أن قرأتِ روايتي، ما هو ردّكِ يا دودو؟
+                    </p>
+                    <button id="acceptLoveBtn" type="button" onclick="celebrateLove()"
+                        class="px-8 py-4 rounded-full bg-gradient-to-r from-midnight-900 via-midnight-800 to-midnight-900 text-gold-300 border-2 border-gold-400 font-bold text-lg sm:text-xl shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                        وأنا كمان بحبك يا أحمد 💛💙
+                    </button>
+
+                    <!-- Celebration Message Box -->
+                    <div id="celebrationBanner" class="hidden mt-6 p-6 rounded-2xl bg-gradient-to-r from-gold-400/30 via-blue-500/20 to-gold-400/30 border-2 border-gold-500 animate-bounce">
+                        <p class="font-literary text-2xl sm:text-3xl font-bold text-midnight-950">
+                            أسعدتِ قلبي يا أجمل دودو في الدنيا! 💛💙✨
+                        </p>
+                        <p class="text-sm sm:text-base text-midnight-800 mt-1">
+                            هنا تبدأ أجمل فصول حكايتنا معاً... للأبد.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs sm:text-sm text-blue-200/60 pt-8 pb-6 px-4">
+            صُنع بكل حبٍ وشغف من <span class="text-gold-400">أحمد</span> إلى <span class="text-gold-400">ضُحى (دودو)</span> 💛💙
+        </footer>
+    </main>
+
+    <!-- Celebration Confetti Canvas -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <script>
+        /* =============================================================
+           1. STARRY NIGHT & GOLDEN FIREFLIES BACKGROUND CANVAS
+           ============================================================= */
+        const starCanvas = document.getElementById('starfield');
+        const starCtx = starCanvas.getContext('2d');
+        let stars = [];
+        let fireflies = [];
+
+        function resizeStarCanvas() {
+            starCanvas.width = window.innerWidth;
+            starCanvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        function initParticles() {
+            stars = [];
+            fireflies = [];
+            const starCount = Math.min(120, Math.floor((starCanvas.width * starCanvas.height) / 10000));
+            const fireflyCount = Math.min(28, Math.floor(starCanvas.width / 45));
+
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * starCanvas.width,
+                    y: Math.random() * starCanvas.height,
+                    radius: Math.random() * 1.6 + 0.3,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005
+                });
+            }
+
+            for (let i = 0; i < fireflyCount; i++) {
+                fireflies.push({
+                    x: Math.random() * starCanvas.width,
+                    y: Math.random() * starCanvas.height,
+                    radius: Math.random() * 2.5 + 1.5,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function animateStarfield() {
+            starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+
+            // Draw twinkling stars
+            stars.forEach(s => {
+                s.alpha += s.speed;
+                const opacity = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.75;
+                starCtx.beginPath();
+                starCtx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                starCtx.fillStyle = `rgba(224, 236, 255, ${opacity})`;
+                starCtx.fill();
+            });
+
+            // Draw warm golden fireflies
+            fireflies.forEach(f => {
+                f.x += f.vx;
+                f.y += f.vy;
+                f.phase += 0.03;
+
+                if (f.x < 0) f.x = starCanvas.width;
+                if (f.x > starCanvas.width) f.x = 0;
+                if (f.y < 0) f.y = starCanvas.height;
+                if (f.y > starCanvas.height) f.y = 0;
+
+                const glow = 0.35 + Math.abs(Math.sin(f.phase)) * 0.65;
+                const gradient = starCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.radius * 4);
+                gradient.addColorStop(0, `rgba(255, 209, 102, ${glow})`);
+                gradient.addColorStop(1, 'rgba(252, 163, 17, 0)');
+
+                starCtx.beginPath();
+                starCtx.arc(f.x, f.y, f.radius * 4, 0, Math.PI * 2);
+                starCtx.fillStyle = gradient;
+                starCtx.fill();
+            });
+
+            requestAnimationFrame(animateStarfield);
+        }
+
+        window.addEventListener('resize', resizeStarCanvas);
+
+        /* =============================================================
+           2. WEB AUDIO API ROMANTIC SYNTHESIZER (NO EXTERNAL FILES)
+           ============================================================= */
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let musicInterval = null;
+
+        // Soft pentatonic romantic notes (C major / A minor warm frequencies)
+        const melodyNotes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+        let noteStep = 0;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSoftTone(freq, duration = 1.4, volume = 0.04) {
+            if (!audioCtx || !isPlayingMusic) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + 0.15);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        function playPageChime() {
+            try {
+                initAudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.25);
+
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.45);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.45);
+            } catch (e) {}
+        }
+
+        function toggleBackgroundMusic() {
+            initAudioContext();
+            const icon = document.getElementById('audioIcon');
+            const label = document.getElementById('audioLabel');
+
+            if (!isPlayingMusic) {
+                isPlayingMusic = true;
+                icon.textContent = '🎵';
+                label.textContent = 'إيقاف الموسيقى';
+                playSoftTone(melodyNotes[noteStep], 1.6, 0.045);
+                noteStep = (noteStep + 1) % melodyNotes.length;
+
+                musicInterval = setInterval(() => {
+                    playSoftTone(melodyNotes[noteStep], 1.6, 0.045);
+                    noteStep = (noteStep + 1) % melodyNotes.length;
+                }, 1300);
+            } else {
+                isPlayingMusic = false;
+                icon.textContent = '🔇';
+                label.textContent = 'موسيقى هادئة';
+                clearInterval(musicInterval);
+            }
+        }
+
+        document.getElementById('audioToggleBtn').addEventListener('click', toggleBackgroundMusic);
+
+        /* =============================================================
+           3. PASSWORD UNLOCK LOGIC ("بحبك يا احمد")
+           ============================================================= */
+        const unlockForm = document.getElementById('unlockForm');
+        const passwordInput = document.getElementById('passwordInput');
+        const passwordError = document.getElementById('passwordError');
+        const lockScreen = document.getElementById('lockScreen');
+        const storyContent = document.getElementById('storyContent');
+        const hintBtn = document.getElementById('hintBtn');
+        const hintText = document.getElementById('hintText');
+
+        // Normalize Arabic text (remove extra spaces, normalize Alef/Hamza & Ya)
+        function normalizeArabic(str) {
+            return str
+                .trim()
+                .replace(/\s+/g, ' ')
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ى/g, 'ي')
+                .replace(/ة/g, 'ه');
+        }
+
+        hintBtn.addEventListener('click', () => {
+            hintText.classList.toggle('hidden');
+        });
+
+        unlockForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = normalizeArabic(passwordInput.value);
+            const target = normalizeArabic('بحبك يا احمد');
+
+            if (entered === target) {
+                passwordError.classList.add('hidden');
+                playPageChime();
+                if (!isPlayingMusic) {
+                    toggleBackgroundMusic();
+                }
+
+                // Smoothly transition from lock screen to story
+                lockScreen.style.opacity = '0';
+                lockScreen.style.transform = 'scale(1.06)';
+                setTimeout(() => {
+                    lockScreen.classList.add('hidden');
+                    storyContent.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    triggerScrollAnimations();
+                }, 700);
+            } else {
+                passwordError.classList.remove('hidden');
+                passwordInput.classList.remove('animate-shake');
+                void passwordInput.offsetWidth; // trigger reflow
+                passwordInput.classList.add('animate-shake');
+            }
+        });
+
+        /* =============================================================
+           4. INTERACTIVE LITERARY CARDS & REASONS JAR
+           ============================================================= */
+        function flipCard(cardElement) {
+            cardElement.classList.toggle('card-flipped');
+            playPageChime();
+        }
+
+        const loveReasons = [
+            "أحبكِ لأن حديثكِ يشبه القهوة الدافئة في صباحٍ شتوي، يبعث الراحة في روحي فوراً.",
+            "أحبكِ لأنكِ تجمعين بين رقة القارئات وجمال البطلات في كل رواية أحببتها.",
+            "أحبكِ لأن اسمكِ «ضُحى» يشرق في يومي فيبدد أي تعبٍ أو حزن.",
+            "أحبكِ لأن اللون الأصفر صار لوني المفضل منذ أن عرفتُ أنكِ تحبينه.",
+            "أحبكِ لأن نظرتكِ للحياة هادئة وعميقة كزرقة السماء والبحر.",
+            "أحبكِ لأنكِ «دودو» التي لا يشبهها أحد في عفويتها وطيبة قلبها.",
+            "أحبكِ لأن وجودكِ يجعل أبسط تفاصيل اليوم ذكرى لا تُنسى.",
+            "أحبكِ لأنني معكِ أشعر أنني وجدتُ وطني وملاذي الآمن.",
+            "أحبكِ لأن صوتكِ وضحكتكِ هما أجمل موسيقى سمعتها أذناي.",
+            "أحبكِ لأن المستقبل معكِ يبدو مشرقاً، دافئاً، ومليئاً بالحب."
+        ];
+
+        let currentReasonIndex = 0;
+        const drawNoteBtn = document.getElementById('drawNoteBtn');
+        const noteCard = document.getElementById('noteCard');
+        const noteText = document.getElementById('noteText');
+        const noteNumber = document.getElementById('noteNumber');
+
+        drawNoteBtn.addEventListener('click', () => {
+            playPageChime();
+            currentReasonIndex = (currentReasonIndex + 1) % loveReasons.length;
+            
+            noteCard.style.opacity = '0';
+            noteCard.style.transform = 'translateY(10px) scale(0.98)';
+
+            setTimeout(() => {
+                noteNumber.textContent = `رسالة رقم ${currentReasonIndex + 1} من ${loveReasons.length}`;
+                noteText.textContent = loveReasons[currentReasonIndex];
+                noteCard.style.opacity = '1';
+                noteCard.style.transform = 'translateY(0) scale(1)';
+            }, 250);
+        });
+
+        /* =============================================================
+           5. FINAL CONFESSION SEAL & CELEBRATION CONFETTI
+           ============================================================= */
+        function openFinalConfession() {
+            playPageChime();
+            const sealed = document.getElementById('sealedEnvelope');
+            const opened = document.getElementById('openedConfession');
+
+            sealed.style.opacity = '0';
+            sealed.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                sealed.classList.add('hidden');
+                opened.classList.remove('hidden');
+                opened.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 400);
+        }
+
+        // Golden Yellow & Royal Blue Confetti Celebration
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiActive = false;
+
+        function celebrateLove() {
+            playPageChime();
+            document.getElementById('celebrationBanner').classList.remove('hidden');
+
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            confettiPieces = [];
+            confettiActive = true;
+
+            const colors = ['#ffd166', '#fca311', '#3b82f6', '#1d4ed8', '#fff3cc'];
+
+            for (let i = 0; i < 140; i++) {
+                confettiPieces.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+                    size: Math.random() * 9 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3.5 + 2,
+                    speedX: (Math.random() - 0.5) * 2.5,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 8,
+                    isHeart: Math.random() > 0.5
+                });
+            }
+
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            if (!confettiActive) return;
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+            let stillFalling = false;
+            confettiPieces.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotSpeed;
+
+                if (p.y < confettiCanvas.height + 30) {
+                    stillFalling = true;
+                }
+
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rotation * Math.PI) / 180);
+                confettiCtx.fillStyle = p.color;
+
+                if (p.isHeart) {
+                    // Draw small heart shape
+                    const s = p.size * 0.6;
+                    confettiCtx.beginPath();
+                    confettiCtx.moveTo(0, s / 2);
+                    confettiCtx.bezierCurveTo(-s, -s / 2, -s * 1.5, s / 2, 0, s * 1.5);
+                    confettiCtx.bezierCurveTo(s * 1.5, s / 2, s, -s / 2, 0, s / 2);
+                    confettiCtx.fill();
+                } else {
+                    confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                }
+                confettiCtx.restore();
+            });
+
+            if (stillFalling) {
+                requestAnimationFrame(animateConfetti);
+            } else {
+                confettiActive = false;
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        /* =============================================================
+           6. SCROLL REVEAL & WINDOW ONLOAD INITIALIZATION
+           ============================================================= */
+        function triggerScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+        }
+
+        window.onload = function() {
+            resizeStarCanvas();
+            animateStarfield();
+        };
+    </script>
+</body>
+</html>
